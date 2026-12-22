@@ -1,10 +1,10 @@
 ---
 name: warehouse-fleet-roi
 description: >-
-  Model warehouse robotics ROI, shift throughput, infrastructure bottlenecks
-  (5G AP dead zones, charger bays), and supply-chain shocks using Actumark's
-  deterministic Fleet Foundry simulator (https://actumark.com/api/mcp). Use when
-  evaluating fleet mixes, warehouse CapEx upgrades, or cost-per-tote economics.
+  Model warehouse, intermodal yard, and cold-chain robotics ROI, shift
+  throughput, infrastructure bottlenecks (5G AP dead zones, charger bays),
+  supply-chain shocks, and MuJoCo rigid-body physics checks using Actumark's
+  deterministic Fleet Foundry v3.0 simulator (https://actumark.com/api/mcp).
 ---
 
 # Warehouse Fleet ROI & Shift Simulation (Fleet Foundry by Actumark)
@@ -13,8 +13,9 @@ Use Actumark's deterministic 16-hour warehouse simulator (`run_warehouse_sim`) a
 
 ## Data Source
 
-- **Preferred (MCP):** `https://actumark.com/api/mcp` (`estimate_tco` and `run_warehouse_sim`).
-- **Interactive Visual UI:** `https://actumark.com/?tab=foundry`
+- **Preferred (MCP):** `https://actumark.com/api/mcp` (`estimate_tco`, `run_warehouse_sim`, and `get_physics_calibration`).
+- **Interactive Visual UI (2D/3D + Rust/WASM):** `https://actumark.com/?tab=foundry` (`&view=3d&wasm=100` for 100-unit WASM campus)
+- **Canonical Scenarios:** `dark_warehouse_01` (22°C tote fulfillment), `intermodal_yard_02` (26°C yard EV + cross-dock), `cold_chain_03` (-18°C freezer derating & frost friction).
 
 ## Required Workflow
 
@@ -29,6 +30,9 @@ Use Actumark's deterministic 16-hour warehouse simulator (`run_warehouse_sim`) a
    - Re-run with **`forceShock: true`** to stress-test roller-screw shortage impacts (+45% parts cost, extended MTTR).
 4. **Compare Side-by-Side:**
    - Present a compact table comparing **Cost / Tote** (vs. target `$0.42`), **Totes Completed**, **Totes Missed SLA**, **Wi-Fi Stalls**, **Thermal Events**, **Active Units**, and the deterministic FNV-1a **`replay_hash`** for every run.
+
+5. **Optional Physics Verification (`get_physics_calibration`):**
+   - Call `get_physics_calibration` (filter by `scenario_id` or `platform_slug`) to inspect real headless MuJoCo rigid-body verification deltas (floor normal load error, rack penetration `mm`, cold-chain rolling-resistance power delta, and MJCF SHA-256). Always label these outputs **`[T4_MUJOCO_CALIBRATED]` — sim-calibrated, NOT field `[T1]` telemetry.**
 
 ## Output Standards
 

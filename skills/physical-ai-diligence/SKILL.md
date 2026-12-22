@@ -1,11 +1,12 @@
 ---
 name: physical-ai-diligence
 description: >-
-  Conduct rigorous buyer, procurement, or investor due diligence on humanoid,
-  wheeled dual-arm, mobile manipulator, and industrial quadruped robots using
-  live Actumark data (https://actumark.com/api/mcp). Use when comparing robot
-  platforms, checking NDAA/BOM supply-chain exposure, verifying deployment
-  maturity, or estimating True TCO.
+  Conduct rigorous buyer, procurement, or investor due diligence on 36 platforms
+  across 5 morphologies — humanoids, wheeled dual-arms, mobile manipulators,
+  industrial quadrupeds, and autonomous yard/AV vehicles — using live Actumark
+  data (https://actumark.com/api/mcp). Use when comparing robot platforms,
+  checking NDAA/BOM supply-chain exposure, verifying deployment maturity, or
+  estimating True TCO.
 ---
 
 # Physical AI Diligence (Powered by Actumark)
@@ -23,7 +24,7 @@ Never rely on unnormalized OEM marketing headlines. Always ground comparisons in
 ## Required Workflow
 
 1. **Discover & Filter (`search_robots`):**
-   - Call `search_robots` with relevant filters (`form_factor`: `biped`, `wheeled_dual_arm`, `mobile_manipulator`, `quadruped_arm`; `ndaa_only`; `min_payload_kg`; `max_capex_usd`).
+   - Call `search_robots` with relevant filters (`form_factor`: `biped`, `wheeled_dual_arm`, `mobile_manipulator`, `quadruped_arm`, `autonomous_yard_av`; `ndaa_only`; `min_payload_kg`; `max_capex_usd`).
 2. **Side-by-Side Comparison (`compare_robots`):**
    - Compare top 2–4 candidate slugs on normalized payload, 60% active-duty runtime, uptime, landed CapEx, and tariff rate.
 3. **True TCO Normalization (`estimate_tco`):**

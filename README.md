@@ -15,7 +15,7 @@ Works with Claude Code, Cursor, Codex, Antigravity, and any agent client that su
 
 ## Connect the Live Actumark MCP Server *(Free, Read-Only, No Key)*
 
-Add this to your `mcp.json` (or install from the Official MCP Registry: **`com.actumark/actumark-physical-ai`**):
+Add this to your `mcp.json` (or install from the Official MCP Registry: **`com.actumark/actumark-physical-ai`** · **`v0.3.1`**):
 
 ```json
 {
@@ -33,8 +33,8 @@ Every skill also includes an HTTP fallback using `https://actumark.com/llms.txt`
 
 | Skill | What It Does | Primary Actumark Tools |
 | :--- | :--- | :--- |
-| **[`physical-ai-diligence`](./skills/physical-ai-diligence/SKILL.md)** | Buyer & VC due diligence across 30 humanoid, wheeled dual-arm, mobile manipulator, and quadruped platforms | `search_robots`, `compare_robots`, `estimate_tco`, `inspect_supply_chain_risk`, `list_deployments` |
-| **[`warehouse-fleet-roi`](./skills/warehouse-fleet-roi/SKILL.md)** | Warehouse ROI, bottleneck & infrastructure delta modeling (5G AP, chargers, supply-chain shock) with deterministic replay hashes | `estimate_tco`, `run_warehouse_sim` |
+| **[`physical-ai-diligence`](./skills/physical-ai-diligence/SKILL.md)** | Buyer & VC due diligence across 36 platforms and 5 morphologies (humanoids, wheeled dual-arms, mobile manipulators, quadrupeds, autonomous yard/AV vehicles) | `search_robots`, `compare_robots`, `estimate_tco`, `inspect_supply_chain_risk`, `list_deployments` |
+| **[`warehouse-fleet-roi`](./skills/warehouse-fleet-roi/SKILL.md)** | Fleet Foundry v3.0 ROI, bottleneck & infra delta modeling (3 scenarios, 2D/3D + Rust/WASM, deterministic replay hashes + MuJoCo rigid-body calibration) | `estimate_tco`, `run_warehouse_sim`, `get_physics_calibration` |
 | **[`ruid-asset-audit`](./skills/ruid-asset-audit/SKILL.md)** | Used-robot, lessor & insurer audits for `ACT-` Robot Unit IDs (odometers, battery SoH, falls, residual value bands) | `check_unit_history` |
 
 ## Links
